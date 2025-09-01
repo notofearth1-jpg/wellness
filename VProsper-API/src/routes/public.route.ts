@@ -1,0 +1,30 @@
+import { Router } from 'express';
+import { authentication } from '../middlewares/authenticate';
+import { getAppContentFn } from '../controllers/system-configurations.controller';
+import { GetAllBlogCategories } from '../controllers/blog-category.controller';
+import { GetAllBlogs, GetBlogById, GetFeed } from '../controllers/blog.controller';
+import { GetAllEvents, GetEventById } from '../controllers/events.controller';
+import { getDDListFn, logFrontEndErrorFn } from '../controllers/generic.controller';
+import { getDDListValidator } from '../validators/generic/generic.validator';
+import { saveInquiryFn } from '../controllers/inquiry.controller';
+import { addInquiryValidator } from '../validators/inquiry/inquiry.validator';
+import { decryptPayload } from '../middlewares/decryptPayload';
+import { GetAllService, GetAllServiceById, GetFaqsForService } from '../controllers/service.controller';
+import { GetServiceRatingsFn } from '../controllers/service-rating.controller';
+
+export default (app: Router) => {
+  app.get('/psvc', [authentication], GetAllService);
+  app.get('/psvc/:id', [authentication], GetAllServiceById);
+  app.get('/psvcfaq/:id', [authentication], GetFaqsForService);
+  app.get('/psvc-ratings/:id', [authentication], GetServiceRatingsFn);
+  app.get('/blog-category', [authentication], GetAllBlogCategories);
+  app.get('/blog', [authentication], GetAllBlogs);
+  app.get('/blog/:id', [authentication], GetBlogById);
+  app.get('/feed', [authentication], GetFeed);
+  app.get('/pevents', [authentication], GetAllEvents);
+  app.get('/pevent/:id', [authentication], GetEventById);
+  app.get('/app-content', [authentication], getAppContentFn);
+  app.post('/perr', [authentication], logFrontEndErrorFn);
+  app.post('/inquiry', [authentication,decryptPayload,addInquiryValidator], saveInquiryFn);
+  app.post('/pddl', [authentication, getDDListValidator], getDDListFn);
+};

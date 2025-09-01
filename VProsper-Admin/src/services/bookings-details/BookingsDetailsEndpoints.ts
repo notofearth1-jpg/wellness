@@ -1,0 +1,6 @@
+import {
+  GET_ALL_BOOKINGS_DETAILS,
+  GET_BOOKINGS_DETAILS_BY_ID,
+} from "./BookingsDetailsServices";
+
+export { GET_ALL_BOOKINGS_DETAILS, GET_BOOKINGS_DETAILS_BY_ID };

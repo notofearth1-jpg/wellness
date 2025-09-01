@@ -1,0 +1,7 @@
+import {
+  GET_ALL_INQUIRY,
+  GET_BY_ID_INQUIRY,
+  APPROVE_INQUIRY,
+} from "./InquiryServices";
+
+export { GET_ALL_INQUIRY, GET_BY_ID_INQUIRY, APPROVE_INQUIRY };

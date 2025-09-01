@@ -1,0 +1,4 @@
+export const USERNAME_LENGTH_MIN = 10;
+export const USERNAME_LENGTH_MAX = 20;
+export const ADMIN_USERNAME_LENGTH_MIN = 3;
+export const ADMIN_USERNAME_LENGTH_MAX = 75;

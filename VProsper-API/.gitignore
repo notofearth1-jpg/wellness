@@ -1,0 +1,11 @@
+build/
+node_modules/
+logs/
+private/
+public/
+yarn.lock
+yarn-error.log
+
+# .env
+environment/
+package-lock.json

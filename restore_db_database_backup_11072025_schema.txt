@@ -1,0 +1,1747 @@
+# Schema for database: restore_db_database_backup_11072025
+==================================================
+
+## Table: actions
+### Columns:
+- id: integer (Nullable: NO)
+- action_title: character varying (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: address
+### Columns:
+- id: integer (Nullable: NO)
+- app_user_id: integer (Nullable: NO)
+- address_line_1: character varying (Nullable: YES)
+- address_line_2: character varying (Nullable: YES)
+- address_line_3: character varying (Nullable: YES)
+- city: character varying (Nullable: YES)
+- state_id: integer (Nullable: NO)
+- country_id: integer (Nullable: NO)
+- postcode: character varying (Nullable: NO)
+- is_default: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- address_label: character varying (Nullable: YES)
+- latitude: numeric (Nullable: YES)
+- longitude: numeric (Nullable: YES)
+
+### Foreign Key Relationships:
+- `address.app_user_id` references `app_users.id`
+- `address.country_id` references `countries.id`
+- `address.created_by` references `app_users.id`
+- `address.modified_by` references `app_users.id`
+- `address.state_id` references `states.id`
+
+----------------------------------------
+
+## Table: app_media
+### Columns:
+- id: integer (Nullable: NO)
+- entity_type: smallint (Nullable: NO)
+- media_type: character (Nullable: NO)
+- entity_record_id: integer (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- media_url: character varying (Nullable: YES)
+- media_title: character varying (Nullable: YES)
+- media_description: character varying (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: app_users
+### Columns:
+- id: integer (Nullable: NO)
+- username: character varying (Nullable: NO)
+- pass: character varying (Nullable: YES)
+- user_status: smallint (Nullable: NO)
+- role_id: integer (Nullable: NO)
+- one_time_pass: character varying (Nullable: YES)
+- resend_otp_count: smallint (Nullable: NO)
+- otp_rejection_count: smallint (Nullable: NO)
+- verification_token: character varying (Nullable: YES)
+- last_login_date: timestamp with time zone (Nullable: YES)
+- approved_by: integer (Nullable: YES)
+- approved_date: timestamp with time zone (Nullable: YES)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `app_users.created_by` references `app_users.id`
+- `app_users.modified_by` references `app_users.id`
+- `app_users.role_id` references `roles.id`
+
+----------------------------------------
+
+## Table: application_conversation_history
+### Columns:
+- id: integer (Nullable: NO)
+- application_id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- mail_type: smallint (Nullable: NO)
+- tracking_number: character varying (Nullable: NO)
+- date_sent: timestamp with time zone (Nullable: NO)
+
+### Foreign Key Relationships:
+- `application_conversation_history.application_id` references `trainer_applications.id`
+- `application_conversation_history.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: application_review_logs
+### Columns:
+- id: integer (Nullable: NO)
+- application_id: integer (Nullable: NO)
+- review_date: timestamp with time zone (Nullable: NO)
+- review_status: smallint (Nullable: NO)
+- review_comment: character varying (Nullable: YES)
+- section_review_status: json (Nullable: YES)
+- reviewed_by: integer (Nullable: NO)
+
+### Foreign Key Relationships:
+- `application_review_logs.application_id` references `trainer_applications.id`
+- `application_review_logs.reviewed_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: blog_category
+### Columns:
+- id: integer (Nullable: NO)
+- category_title: character varying (Nullable: NO)
+- category_meta_title: character varying (Nullable: NO)
+- parent_category_id: integer (Nullable: YES)
+- slug: character varying (Nullable: NO)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: blog_review
+### Columns:
+- id: integer (Nullable: NO)
+- blog_id: integer (Nullable: YES)
+- user_id: integer (Nullable: YES)
+- liked: bit (Nullable: YES)
+- review_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `blog_review.blog_id` references `blogs.id`
+- `blog_review.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: blog_tags
+### Columns:
+- id: integer (Nullable: NO)
+- blog_id: integer (Nullable: YES)
+- hash_tag_id: integer (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- created_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `blog_tags.blog_id` references `blogs.id`
+- `blog_tags.hash_tag_id` references `hash_tags.id`
+
+----------------------------------------
+
+## Table: blogs
+### Columns:
+- id: integer (Nullable: NO)
+- blog_title: character varying (Nullable: NO)
+- blog_meta_title: character varying (Nullable: NO)
+- blog_content: character varying (Nullable: NO)
+- slug: character varying (Nullable: NO)
+- published: bit (Nullable: YES)
+- publish_date: timestamp with time zone (Nullable: YES)
+- expiry_date: timestamp with time zone (Nullable: YES)
+- blog_categories: json (Nullable: YES)
+- post_anonymously: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- cover_image: character varying (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: blood_groups
+### Columns:
+- id: smallint (Nullable: NO)
+- blood_group: character varying (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: booking_allotment_progress
+### Columns:
+- id: uuid (Nullable: NO)
+- process_date: timestamp with time zone (Nullable: YES)
+- no_of_bookings: integer (Nullable: YES)
+- total_processed: integer (Nullable: YES)
+- total_unprocessed: integer (Nullable: YES)
+- status: smallint (Nullable: YES)
+- process_type: smallint (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: booking_cancellation_charges
+### Columns:
+- id: integer (Nullable: NO)
+- cancellation_cutoff_hours: integer (Nullable: NO)
+- cancellation_charge_percentage: integer (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- service_id: integer (Nullable: YES)
+- cancellation_refund_percentage: integer (Nullable: NO)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `booking_cancellation_charges.created_by` references `app_users.id`
+- `booking_cancellation_charges.modified_by` references `app_users.id`
+- `booking_cancellation_charges.service_id` references `services.id`
+
+----------------------------------------
+
+## Table: booking_queue
+### Columns:
+- id: uuid (Nullable: NO)
+- booking_id: integer (Nullable: YES)
+- status: smallint (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: bookings
+### Columns:
+- id: integer (Nullable: NO)
+- booking_date: timestamp with time zone (Nullable: NO)
+- schedule_time: time without time zone (Nullable: NO)
+- service_id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: YES)
+- service_cost: numeric (Nullable: NO)
+- service_discounted_price: numeric (Nullable: YES)
+- booking_status: smallint (Nullable: NO)
+- cancellation_reason: character varying (Nullable: YES)
+- session_id: integer (Nullable: YES)
+- service_otp: character varying (Nullable: YES)
+- booking_location_lat: character varying (Nullable: YES)
+- booking_location_long: character varying (Nullable: YES)
+- booking_address_id: integer (Nullable: YES)
+- revenue_split_percentage: numeric (Nullable: YES)
+- schedule_date: date (Nullable: YES)
+- tax: numeric (Nullable: YES)
+- transaction_charge: numeric (Nullable: YES)
+- user_id: integer (Nullable: NO)
+- booking_number: character varying (Nullable: YES)
+- refund_status: smallint (Nullable: YES)
+- booking_cancellation_date: timestamp with time zone (Nullable: YES)
+- resend_otp_count: smallint (Nullable: YES)
+- otp_rejection_count: smallint (Nullable: YES)
+- paid_to_trainer: bit (Nullable: NO)
+- is_peer_to_peer: bit (Nullable: NO)
+- is_gender_specific: bit (Nullable: NO)
+- service_duration: integer (Nullable: NO)
+- session_duration: integer (Nullable: NO)
+- is_offline: bit (Nullable: NO)
+- address_id: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `bookings.address_id` references `address.id`
+- `bookings.booking_address_id` references `address.id`
+- `bookings.service_id` references `services.id`
+- `bookings.trainer_id` references `app_users.id`
+- `bookings.user_id` references `app_users.id`
+- `bookings.session_id` references `sessions.id`
+
+----------------------------------------
+
+## Table: cities
+### Columns:
+- id: integer (Nullable: NO)
+- city_name: character varying (Nullable: NO)
+- state_id: integer (Nullable: NO)
+
+### Foreign Key Relationships:
+- `cities.state_id` references `states.id`
+
+----------------------------------------
+
+## Table: countries
+### Columns:
+- id: integer (Nullable: NO)
+- country_name: character varying (Nullable: NO)
+- iso_2: character varying (Nullable: NO)
+- iso_3: character varying (Nullable: NO)
+- timezone: integer (Nullable: NO)
+- isd_code: smallint (Nullable: NO)
+- phone_format: character varying (Nullable: NO)
+- currency: character varying (Nullable: NO)
+- flag_icon: character varying (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: cpr_matrix
+### Columns:
+- id: uuid (Nullable: NO)
+- sec_key: character varying (Nullable: NO)
+- cc_key: character varying (Nullable: NO)
+- cc_iv: character varying (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: current_month_revenue
+### Columns:
+- round: numeric (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: event_registrations
+### Columns:
+- id: integer (Nullable: NO)
+- event_id: integer (Nullable: NO)
+- registration_date: timestamp without time zone (Nullable: NO)
+- first_name: character varying (Nullable: NO)
+- last_name: character varying (Nullable: NO)
+- participant_age: smallint (Nullable: YES)
+- email_address: character varying (Nullable: YES)
+- mobile_number: character varying (Nullable: YES)
+- app_user_id: integer (Nullable: NO)
+
+### Foreign Key Relationships:
+- `event_registrations.app_user_id` references `app_users.id`
+- `event_registrations.event_id` references `events.id`
+
+----------------------------------------
+
+## Table: events
+### Columns:
+- id: integer (Nullable: NO)
+- title: character varying (Nullable: NO)
+- description: character varying (Nullable: YES)
+- event_start_date: timestamp with time zone (Nullable: NO)
+- event_end_date: timestamp with time zone (Nullable: YES)
+- event_start_time: time with time zone (Nullable: NO)
+- event_end_time: time with time zone (Nullable: YES)
+- target_audience: character (Nullable: NO)
+- is_paid_event: bit (Nullable: NO)
+- registration_fee: numeric (Nullable: YES)
+- venue: character varying (Nullable: NO)
+- venue_lat: character varying (Nullable: YES)
+- venue_long: character varying (Nullable: YES)
+- permission_letter_submit_date: timestamp with time zone (Nullable: YES)
+- permission_approval_date: timestamp with time zone (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- registration_required: bit (Nullable: YES)
+- meeting_link: character varying (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: faqs
+### Columns:
+- id: integer (Nullable: NO)
+- question: character varying (Nullable: YES)
+- answer: character varying (Nullable: YES)
+- reference_links: json (Nullable: YES)
+- tags: json (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- faq_type: smallint (Nullable: YES)
+- is_common_for_service: bit (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `faqs.created_by` references `app_users.id`
+- `faqs.modified_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: favorites
+### Columns:
+- id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- favorite_marked_date: timestamp with time zone (Nullable: YES)
+- is_fav: bit (Nullable: YES)
+- entity_type: smallint (Nullable: NO)
+- entity_id: integer (Nullable: NO)
+- is_directory: bit (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: gender_identity
+### Columns:
+- id: integer (Nullable: NO)
+- gender_title: character varying (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: grievance_conversation
+### Columns:
+- id: integer (Nullable: NO)
+- grievance_id: integer (Nullable: NO)
+- log_date: timestamp with time zone (Nullable: NO)
+- comment: character varying (Nullable: YES)
+- assigned_by: integer (Nullable: YES)
+- assigned_to: integer (Nullable: YES)
+- assign_date: timestamp with time zone (Nullable: YES)
+- pass_on_reason: character varying (Nullable: YES)
+- grievance_conversation_id: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- is_seen: bit (Nullable: NO)
+- file_path: character varying (Nullable: YES)
+
+### Foreign Key Relationships:
+- `grievance_conversation.assigned_by` references `app_users.id`
+- `grievance_conversation.assigned_to` references `app_users.id`
+- `grievance_conversation.grievance_id` references `grievances.id`
+- `grievance_conversation.modified_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: grievances
+### Columns:
+- id: integer (Nullable: NO)
+- complainer_id: integer (Nullable: NO)
+- complaint_title: character varying (Nullable: NO)
+- complaint_detail: character varying (Nullable: NO)
+- complaint_date: timestamp with time zone (Nullable: NO)
+- is_valid_complaint: bit (Nullable: YES)
+- validated_by: integer (Nullable: YES)
+- against_trainer_id: integer (Nullable: YES)
+- booking_id: integer (Nullable: YES)
+- grievance_status: smallint (Nullable: NO)
+- modified_date: timestamp with time zone (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `grievances.against_trainer_id` references `app_users.id`
+- `grievances.booking_id` references `bookings.id`
+- `grievances.complainer_id` references `app_users.id`
+- `grievances.validated_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: hash_tags
+### Columns:
+- id: integer (Nullable: NO)
+- tag_title: character varying (Nullable: NO)
+- meta_title: character varying (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: help_category
+### Columns:
+- id: integer (Nullable: NO)
+- category_title: character varying (Nullable: NO)
+- display_sequence: numeric (Nullable: NO)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: highlight_review
+### Columns:
+- id: integer (Nullable: NO)
+- comments: character varying (Nullable: YES)
+- liked: bit (Nullable: YES)
+- review_date: timestamp with time zone (Nullable: YES)
+- user_id: integer (Nullable: NO)
+- highlight_id: integer (Nullable: NO)
+
+### Foreign Key Relationships:
+- `highlight_review.highlight_id` references `highlights.id`
+- `highlight_review.user_id` references `app_users.id`
+- `highlight_review.user_id` references `app_users.id`
+- `highlight_review.user_id` references `app_users.id`
+- `highlight_review.user_id` references `app_users.id`
+- `highlight_review.user_id` references `app_users.id`
+- `highlight_review.user_id` references `app_users.id`
+- `highlight_review.user_id` references `app_users.id`
+- `highlight_review.user_id` references `app_users.id`
+- `highlight_review.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: highlights
+### Columns:
+- id: integer (Nullable: NO)
+- highlight_text: character varying (Nullable: YES)
+- cancellation_charge_percentage: integer (Nullable: NO)
+- end_date: timestamp with time zone (Nullable: YES)
+- upload_datetime: timestamp with time zone (Nullable: YES)
+- user_id: integer (Nullable: NO)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `highlights.created_by` references `app_users.id`
+- `highlights.created_by` references `app_users.id`
+- `highlights.modified_by` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+- `highlights.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: inquiries
+### Columns:
+- id: integer (Nullable: NO)
+- first_name: character varying (Nullable: NO)
+- last_name: character varying (Nullable: NO)
+- contact_email_address: character varying (Nullable: NO)
+- contact_number: character varying (Nullable: YES)
+- inquiry_subject: character varying (Nullable: NO)
+- message_content: character varying (Nullable: NO)
+- inquiry_date: timestamp with time zone (Nullable: NO)
+- addressed_date: timestamp with time zone (Nullable: YES)
+- addressed_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `inquiries.addressed_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: interest
+### Columns:
+- id: integer (Nullable: NO)
+- interest_title: character varying (Nullable: NO)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `interest.created_by` references `app_users.id`
+- `interest.modified_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: interval_unit_types
+### Columns:
+- id: smallint (Nullable: NO)
+- unit_type_text: character varying (Nullable: NO)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- unit_config_value: character varying (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: ip_request_logs
+### Columns:
+- id: uuid (Nullable: NO)
+- ip_address: character varying (Nullable: NO)
+- request_count: integer (Nullable: YES)
+- updated_time: time with time zone (Nullable: NO)
+- endpoint: character varying (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: languages
+### Columns:
+- id: integer (Nullable: NO)
+- language_title: character varying (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: library_content
+### Columns:
+- id: integer (Nullable: NO)
+- title: character varying (Nullable: NO)
+- is_premium: bit (Nullable: YES)
+- content_price: numeric (Nullable: YES)
+- content_discounted_price: numeric (Nullable: YES)
+- description: character varying (Nullable: YES)
+- duration: integer (Nullable: YES)
+- content_tags: json (Nullable: YES)
+- status: smallint (Nullable: YES)
+- file_type: smallint (Nullable: NO)
+- file_path: character varying (Nullable: NO)
+- is_public: bit (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- is_course_specific: bit (Nullable: YES)
+- root_directory_id: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `library_content.root_directory_id` references `library_directories.id`
+
+----------------------------------------
+
+## Table: library_content_files
+### Columns:
+- id: integer (Nullable: NO)
+- library_content_id: integer (Nullable: YES)
+- file_type: smallint (Nullable: NO)
+- file_path: character varying (Nullable: NO)
+- created_by: integer (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `library_content_files.created_by` references `app_users.id`
+- `library_content_files.library_content_id` references `library_content.id`
+
+----------------------------------------
+
+## Table: library_directories
+### Columns:
+- id: integer (Nullable: NO)
+- directory_name: character varying (Nullable: YES)
+- description: character varying (Nullable: YES)
+- duration: integer (Nullable: YES)
+- parent_directory_id: integer (Nullable: YES)
+- is_premium: bit (Nullable: YES)
+- course_price: numeric (Nullable: YES)
+- course_discounted_price: numeric (Nullable: YES)
+- status: smallint (Nullable: NO)
+- is_public: bit (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- is_course_specific: bit (Nullable: YES)
+- cover_image_path: character varying (Nullable: YES)
+- root_directory_id: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `library_directories.root_directory_id` references `library_directories.id`
+- `library_directories.created_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: library_directory_contents
+### Columns:
+- id: integer (Nullable: NO)
+- library_content_id: integer (Nullable: YES)
+- library_directory_id: integer (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `library_directory_contents.created_by` references `app_users.id`
+- `library_directory_contents.library_content_id` references `library_content.id`
+- `library_directory_contents.library_directory_id` references `library_directories.id`
+
+----------------------------------------
+
+## Table: loyal_customer_criteria
+### Columns:
+- config_value: character varying (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: meeting_details
+### Columns:
+- id: integer (Nullable: NO)
+- meeting_link: character varying (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: YES)
+- expiry_date: timestamp with time zone (Nullable: YES)
+- is_current: bit (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+
+### Foreign Key Relationships:
+- `meeting_details.trainer_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: menu_api_permissions
+### Columns:
+- id: integer (Nullable: NO)
+- menu_item_id: integer (Nullable: NO)
+- action_id: integer (Nullable: NO)
+- api_endpoint: character varying (Nullable: NO)
+- http_method: smallint (Nullable: NO)
+
+### Foreign Key Relationships:
+- `menu_api_permissions.action_id` references `actions.id`
+- `menu_api_permissions.menu_item_id` references `menu_items.id`
+
+----------------------------------------
+
+## Table: menu_items
+### Columns:
+- id: integer (Nullable: NO)
+- menu_title: character varying (Nullable: NO)
+- parent_menu_item_id: integer (Nullable: YES)
+- nav_path: character varying (Nullable: NO)
+- sequence: integer (Nullable: YES)
+- menu_location: smallint (Nullable: NO)
+- menu_icon: character varying (Nullable: YES)
+- can_render: bit (Nullable: NO)
+
+### Foreign Key Relationships:
+- `menu_items.parent_menu_item_id` references `menu_items.id`
+
+----------------------------------------
+
+## Table: newsletter_subscriptions
+### Columns:
+- id: integer (Nullable: NO)
+- email: character varying (Nullable: NO)
+- subscribed_at: timestamp with time zone (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: notification_tokens
+### Columns:
+- id: uuid (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- fcm_token: character varying (Nullable: YES)
+- token_capture_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `notification_tokens.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: payment_transactions
+### Columns:
+- id: integer (Nullable: NO)
+- entity_origin_id: integer (Nullable: YES)
+- entity_type: USER-DEFINED (Nullable: NO)
+- entity_record_id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- transaction_initiate_date: timestamp with time zone (Nullable: NO)
+- transaction_amount: numeric (Nullable: NO)
+- transaction_currency: character varying (Nullable: NO)
+- transaction_type: character varying (Nullable: NO)
+- receipt: character varying (Nullable: NO)
+- invoice_number: character varying (Nullable: YES)
+- pg_order_id: character varying (Nullable: YES)
+- pg_account_id: character varying (Nullable: YES)
+- pg_payment_entity_id: character varying (Nullable: YES)
+- pg_event_id: character varying (Nullable: YES)
+- pg_signature: character varying (Nullable: YES)
+- payment_captured_date: timestamp with time zone (Nullable: YES)
+- payment_method: character varying (Nullable: YES)
+- payment_method_source: character varying (Nullable: YES)
+- card_last_four_digits: character varying (Nullable: YES)
+- card_expiry: character varying (Nullable: YES)
+- acquirer_data: json (Nullable: YES)
+- cancellation_charge: numeric (Nullable: YES)
+- original_payment_transaction_id: integer (Nullable: YES)
+- refunded_by: integer (Nullable: YES)
+- ip_address: character varying (Nullable: YES)
+- payment_transaction_status: smallint (Nullable: YES)
+- payment_failed_reason: character varying (Nullable: YES)
+- is_failed_by_job: bit (Nullable: YES)
+
+### Foreign Key Relationships:
+- `payment_transactions.original_payment_transaction_id` references `payment_transactions.id`
+- `payment_transactions.refunded_by` references `app_users.id`
+- `payment_transactions.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: pg_api_request_response
+### Columns:
+- id: uuid (Nullable: NO)
+- entity_type: USER-DEFINED (Nullable: NO)
+- entity_id: integer (Nullable: NO)
+- pg_request: json (Nullable: YES)
+- pg_request_dt: timestamp with time zone (Nullable: NO)
+- pg_response: json (Nullable: YES)
+- pg_response_dt: timestamp with time zone (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: pg_wh_request
+### Columns:
+- id: uuid (Nullable: NO)
+- wh_request: json (Nullable: YES)
+- wh_request_dt: timestamp with time zone (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: questionnaire
+### Columns:
+- id: integer (Nullable: NO)
+- question: character varying (Nullable: NO)
+- questionnaire_type: smallint (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: relations
+### Columns:
+- id: integer (Nullable: NO)
+- relation_title: character varying (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: revenue_split_details
+### Columns:
+- id: integer (Nullable: NO)
+- rev_split_header_id: integer (Nullable: NO)
+- booking_id: integer (Nullable: NO)
+- booking_amount: numeric (Nullable: NO)
+- split_amount: numeric (Nullable: NO)
+- revenue_split_percentage: numeric (Nullable: NO)
+
+### Foreign Key Relationships:
+- `revenue_split_details.booking_id` references `bookings.id`
+- `revenue_split_details.rev_split_header_id` references `revenue_split_header.id`
+
+----------------------------------------
+
+## Table: revenue_split_header
+### Columns:
+- id: integer (Nullable: NO)
+- trainer_user_id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- payment_date: timestamp with time zone (Nullable: NO)
+- amount_paid: numeric (Nullable: NO)
+- transaction_tax: numeric (Nullable: YES)
+- transaction_ref_no: character varying (Nullable: YES)
+- payment_method: character (Nullable: NO)
+- fund_account_id: character varying (Nullable: NO)
+- currency: character (Nullable: NO)
+- platform_fees: numeric (Nullable: YES)
+- platform_tax: numeric (Nullable: YES)
+- payment_status: USER-DEFINED (Nullable: YES)
+- payment_mode: USER-DEFINED (Nullable: YES)
+- transaction_purpose: USER-DEFINED (Nullable: YES)
+- failure_reason: character varying (Nullable: YES)
+- tds_amount: numeric (Nullable: YES)
+- total_amount: numeric (Nullable: YES)
+- transaction_idempotency: uuid (Nullable: YES)
+
+### Foreign Key Relationships:
+- `revenue_split_header.trainer_id` references `trainer_information.id`
+- `revenue_split_header.trainer_user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: role_permission_access
+### Columns:
+- id: integer (Nullable: NO)
+- role_permission_id: integer (Nullable: NO)
+- action_id: integer (Nullable: NO)
+- access: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `role_permission_access.action_id` references `actions.id`
+- `role_permission_access.created_by` references `app_users.id`
+- `role_permission_access.modified_by` references `app_users.id`
+- `role_permission_access.role_permission_id` references `role_permissions.id`
+
+----------------------------------------
+
+## Table: role_permissions
+### Columns:
+- id: integer (Nullable: NO)
+- role_id: integer (Nullable: NO)
+- menu_item_id: integer (Nullable: NO)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `role_permissions.created_by` references `app_users.id`
+- `role_permissions.menu_item_id` references `menu_items.id`
+- `role_permissions.modified_by` references `app_users.id`
+- `role_permissions.role_id` references `roles.id`
+
+----------------------------------------
+
+## Table: roles
+### Columns:
+- id: integer (Nullable: NO)
+- role_title: character varying (Nullable: NO)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `roles.created_by` references `app_users.id`
+- `roles.modified_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: search_history
+### Columns:
+- id: uuid (Nullable: NO)
+- search_text: character varying (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- search_category: smallint (Nullable: YES)
+- entity_record_id: integer (Nullable: YES)
+- search_date: timestamp with time zone (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: service_category
+### Columns:
+- id: integer (Nullable: NO)
+- category_title: character varying (Nullable: NO)
+- category_options: json (Nullable: YES)
+- category_desc: character varying (Nullable: NO)
+- poster_image: character varying (Nullable: NO)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- is_available_for_certificate: bit (Nullable: NO)
+
+### Foreign Key Relationships:
+- `service_category.created_by` references `app_users.id`
+- `service_category.modified_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: service_course_content
+### Columns:
+- id: integer (Nullable: NO)
+- content_title: character varying (Nullable: NO)
+- content_desc: character varying (Nullable: NO)
+- content_delivery_time: integer (Nullable: YES)
+- content_image_url: character varying (Nullable: YES)
+- service_id: integer (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- content_sequence: smallint (Nullable: YES)
+- library_content: json (Nullable: YES)
+- library_directory: json (Nullable: YES)
+
+### Foreign Key Relationships:
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+- `service_course_content.service_id` references `services.id`
+
+----------------------------------------
+
+## Table: service_faqs
+### Columns:
+- id: integer (Nullable: NO)
+- question_id: integer (Nullable: NO)
+- service_id: integer (Nullable: NO)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- created_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `service_faqs.question_id` references `faqs.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+- `service_faqs.service_id` references `services.id`
+
+----------------------------------------
+
+## Table: service_param_collection
+### Columns:
+- id: integer (Nullable: NO)
+- param_name: character varying (Nullable: NO)
+- param_value: character varying (Nullable: NO)
+- service_id: integer (Nullable: NO)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+- `service_param_collection.service_id` references `services.id`
+
+----------------------------------------
+
+## Table: service_ratings
+### Columns:
+- id: integer (Nullable: NO)
+- comments: character varying (Nullable: YES)
+- user_id: integer (Nullable: NO)
+- ratings: smallint (Nullable: NO)
+- review_date: timestamp with time zone (Nullable: YES)
+- service_id: integer (Nullable: NO)
+- insights: character varying (Nullable: YES)
+- likes: json (Nullable: YES)
+- not_likes: json (Nullable: YES)
+- booking_id: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `service_ratings.booking_id` references `bookings.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.service_id` references `services.id`
+- `service_ratings.user_id` references `app_users.id`
+- `service_ratings.user_id` references `app_users.id`
+- `service_ratings.user_id` references `app_users.id`
+- `service_ratings.user_id` references `app_users.id`
+- `service_ratings.user_id` references `app_users.id`
+- `service_ratings.user_id` references `app_users.id`
+- `service_ratings.user_id` references `app_users.id`
+- `service_ratings.user_id` references `app_users.id`
+- `service_ratings.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: service_sub_category
+### Columns:
+- id: integer (Nullable: NO)
+- sub_category_title: character varying (Nullable: NO)
+- service_category_id: integer (Nullable: NO)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `service_sub_category.service_category_id` references `service_category.id`
+- `service_sub_category.created_by` references `app_users.id`
+- `service_sub_category.modified_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: services
+### Columns:
+- id: integer (Nullable: NO)
+- service_title: character varying (Nullable: NO)
+- service_desc: character varying (Nullable: NO)
+- service_pros: json (Nullable: YES)
+- service_precautions: json (Nullable: YES)
+- service_other_notes: json (Nullable: YES)
+- service_tags: json (Nullable: YES)
+- feedback_tags: json (Nullable: YES)
+- service_age_min_criteria: smallint (Nullable: YES)
+- service_age_max_criteria: smallint (Nullable: YES)
+- service_for_gender: character (Nullable: YES)
+- service_cost: numeric (Nullable: NO)
+- service_discounted_price: numeric (Nullable: YES)
+- service_duration: integer (Nullable: NO)
+- interval_unit_type_id: smallint (Nullable: NO)
+- cancellation_cutoff_time_hours: integer (Nullable: YES)
+- service_category_id: integer (Nullable: NO)
+- service_sub_category_id: integer (Nullable: NO)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- service_params: json (Nullable: NO)
+- is_offline: bit (Nullable: YES)
+- service_days: json (Nullable: YES)
+- is_published: bit (Nullable: YES)
+- publish_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- session_duration: integer (Nullable: YES)
+- is_peer_to_peer: bit (Nullable: NO)
+- is_gender_specific: bit (Nullable: NO)
+- free_attempt: smallint (Nullable: YES)
+
+### Foreign Key Relationships:
+- `services.created_by` references `app_users.id`
+- `services.interval_unit_type_id` references `interval_unit_types.id`
+- `services.modified_by` references `app_users.id`
+- `services.service_category_id` references `service_category.id`
+- `services.service_sub_category_id` references `service_sub_category.id`
+
+----------------------------------------
+
+## Table: session_course_completed_topics
+### Columns:
+- id: integer (Nullable: NO)
+- session_id: integer (Nullable: NO)
+- service_id: integer (Nullable: NO)
+- course_id: integer (Nullable: NO)
+- completion_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `session_course_completed_topics.course_id` references `service_course_content.id`
+- `session_course_completed_topics.service_id` references `services.id`
+- `session_course_completed_topics.session_id` references `sessions.id`
+
+----------------------------------------
+
+## Table: sessions
+### Columns:
+- id: integer (Nullable: NO)
+- schedule_date: date (Nullable: NO)
+- session_start_time: time without time zone (Nullable: NO)
+- session_end_time: time without time zone (Nullable: NO)
+- session_code: character varying (Nullable: YES)
+- session_pwd: character varying (Nullable: YES)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- join_url: character varying (Nullable: YES)
+- service_id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- actual_session_start_time: timestamp with time zone (Nullable: YES)
+- actual_session_end_time: timestamp with time zone (Nullable: YES)
+- session_notes: character varying (Nullable: YES)
+- is_peer_to_peer: bit (Nullable: NO)
+- is_gender_specific: bit (Nullable: NO)
+- service_duration: integer (Nullable: NO)
+- session_duration: integer (Nullable: NO)
+- is_offline: bit (Nullable: NO)
+
+### Foreign Key Relationships:
+- `sessions.service_id` references `services.id`
+- `sessions.trainer_id` references `app_users.id`
+- `sessions.created_by` references `app_users.id`
+- `sessions.modified_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: states
+### Columns:
+- id: integer (Nullable: NO)
+- country_id: integer (Nullable: NO)
+- state_name: character varying (Nullable: NO)
+- state_code: character varying (Nullable: NO)
+- timezone: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `states.country_id` references `countries.id`
+
+----------------------------------------
+
+## Table: subscription_packages
+### Columns:
+- id: integer (Nullable: NO)
+- package_title: character varying (Nullable: NO)
+- package_description: character varying (Nullable: YES)
+- target_audience: character (Nullable: NO)
+- package_price: numeric (Nullable: NO)
+- package_discounted_price: numeric (Nullable: YES)
+- expire_in_days: smallint (Nullable: YES)
+- allow_extension: bit (Nullable: YES)
+- extension_price: numeric (Nullable: YES)
+- extension_expire_in_days: smallint (Nullable: YES)
+- publish_date: timestamp with time zone (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- library_directory: json (Nullable: YES)
+- library_content: json (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: subscriptions
+### Columns:
+- id: integer (Nullable: NO)
+- entity_type: smallint (Nullable: NO)
+- entity_record_id: integer (Nullable: NO)
+- subscribed_by: integer (Nullable: NO)
+- subscription_date: timestamp with time zone (Nullable: NO)
+- expiry_date: timestamp with time zone (Nullable: YES)
+- subscription_price: numeric (Nullable: NO)
+- subscription_discounted_price: numeric (Nullable: YES)
+- expire_in_days: smallint (Nullable: YES)
+- allow_extension: bit (Nullable: YES)
+- extension_price: numeric (Nullable: YES)
+- extension_expire_in_days: smallint (Nullable: YES)
+- extension_expiry_date: timestamp with time zone (Nullable: YES)
+- subscription_status: smallint (Nullable: NO)
+- transaction_charge: numeric (Nullable: YES)
+- tax: numeric (Nullable: YES)
+
+### Foreign Key Relationships:
+- `subscriptions.subscribed_by` references `app_users.id`
+
+----------------------------------------
+
+## Table: system_configuration_groups
+### Columns:
+- id: integer (Nullable: NO)
+- group_title: character varying (Nullable: NO)
+- display_sequence: numeric (Nullable: NO)
+- config_tab: smallint (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: system_configuration_tabs
+### Columns:
+- id: smallint (Nullable: NO)
+- tab_title: character varying (Nullable: NO)
+- tab_sequence: smallint (Nullable: NO)
+- is_active: bit (Nullable: NO)
+- menu_id: smallint (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: system_configurations
+### Columns:
+- id: integer (Nullable: NO)
+- config_key: character varying (Nullable: NO)
+- config_value: character varying (Nullable: NO)
+- user_friendly_name: character varying (Nullable: NO)
+- display_sequence: numeric (Nullable: NO)
+- group_id: integer (Nullable: NO)
+- modified_date: timestamp with time zone (Nullable: NO)
+- control_type: smallint (Nullable: YES)
+- can_change: bit (Nullable: YES)
+- max_length: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `system_configurations.group_id` references `system_configuration_groups.id`
+
+----------------------------------------
+
+## Table: system_help
+### Columns:
+- id: integer (Nullable: NO)
+- topic: character varying (Nullable: NO)
+- help_category_id: integer (Nullable: NO)
+- display_sequence: numeric (Nullable: NO)
+- tags: json (Nullable: YES)
+- help_description: text (Nullable: NO)
+- reference_links: json (Nullable: YES)
+- help_video_url: character varying (Nullable: YES)
+- target_audiance: character (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `system_help.help_category_id` references `help_category.id`
+
+----------------------------------------
+
+## Table: tax_transactions
+### Columns:
+- id: integer (Nullable: NO)
+- entity_type: USER-DEFINED (Nullable: NO)
+- entity_record_id: integer (Nullable: NO)
+- tax_component: USER-DEFINED (Nullable: NO)
+- tax_rate: numeric (Nullable: NO)
+- tax_amount: numeric (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: tds_rates
+### Columns:
+- id: integer (Nullable: NO)
+- amount: numeric (Nullable: NO)
+- rate: numeric (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_date: timestamp with time zone (Nullable: YES)
+- deleted: bit (Nullable: NO)
+
+
+----------------------------------------
+
+## Table: time_slots
+### Columns:
+- id: integer (Nullable: NO)
+- service_id: integer (Nullable: NO)
+- slot: json (Nullable: YES)
+- is_active: bit (Nullable: YES)
+- deleted: bit (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+- `time_slots.service_id` references `services.id`
+
+----------------------------------------
+
+## Table: total_available_trainers
+### Columns:
+- count: bigint (Nullable: YES)
+
+
+----------------------------------------
+
+## Table: trainer_applications
+### Columns:
+- id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- submitted_date: timestamp with time zone (Nullable: YES)
+- application_content: json (Nullable: YES)
+- keycode: character varying (Nullable: YES)
+- keycode_expiry: timestamp with time zone (Nullable: YES)
+- keycode_generated_count: smallint (Nullable: YES)
+- application_status: smallint (Nullable: NO)
+- rejected_date: timestamp with time zone (Nullable: YES)
+- assessment_notes: character varying (Nullable: YES)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `trainer_applications.created_by` references `app_users.id`
+- `trainer_applications.modified_by` references `app_users.id`
+- `trainer_applications.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: trainer_bank_info
+### Columns:
+- id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- beneficiary_account_number: character varying (Nullable: NO)
+- ifsc_code: character varying (Nullable: NO)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- beneficiary_name: character varying (Nullable: NO)
+- pan_number: character varying (Nullable: YES)
+- is_active: bit (Nullable: NO)
+- rpx_contact_id: character varying (Nullable: YES)
+- rpx_fund_account_id: character varying (Nullable: YES)
+
+### Foreign Key Relationships:
+- `trainer_bank_info.created_by` references `app_users.id`
+- `trainer_bank_info.trainer_id` references `trainer_information.id`
+- `trainer_bank_info.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: trainer_certificates
+### Columns:
+- id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- cert_type: integer (Nullable: NO)
+- exp_month: smallint (Nullable: YES)
+- exp_year: smallint (Nullable: YES)
+- cert_image_url: character varying (Nullable: YES)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `trainer_certificates.cert_type` references `service_category.id`
+- `trainer_certificates.trainer_id` references `trainer_information.id`
+- `trainer_certificates.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: trainer_feedback
+### Columns:
+- id: integer (Nullable: NO)
+- comments: character varying (Nullable: YES)
+- ratings: smallint (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- deleted: bit (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `trainer_feedback.trainer_id` references `app_users.id`
+- `trainer_feedback.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: trainer_information
+### Columns:
+- id: integer (Nullable: NO)
+- app_user_id: integer (Nullable: NO)
+- address_document_type: smallint (Nullable: NO)
+- address_document_image_url: character varying (Nullable: NO)
+- identity_document_type: smallint (Nullable: NO)
+- identity_document_image_url: character varying (Nullable: NO)
+- framework_consent: bit (Nullable: YES)
+- has_own_session_space: bit (Nullable: YES)
+- has_space_for_rent: bit (Nullable: YES)
+- is_marketing_partner: bit (Nullable: YES)
+- keycode_document_url: character varying (Nullable: YES)
+- certificates: json (Nullable: YES)
+- preferred_location: json (Nullable: YES)
+- skill_set: json (Nullable: YES)
+- application_id: integer (Nullable: NO)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: YES)
+- modified_by: integer (Nullable: YES)
+- headline: character varying (Nullable: YES)
+- bio: character varying (Nullable: YES)
+
+### Foreign Key Relationships:
+- `trainer_information.app_user_id` references `app_users.id`
+- `trainer_information.application_id` references `trainer_applications.id`
+
+----------------------------------------
+
+## Table: trainer_preferred_locations
+### Columns:
+- id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- location_id: integer (Nullable: NO)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- is_default: bit (Nullable: YES)
+
+### Foreign Key Relationships:
+- `trainer_preferred_locations.location_id` references `cities.id`
+- `trainer_preferred_locations.trainer_id` references `trainer_information.id`
+- `trainer_preferred_locations.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: trainer_preferred_service_type
+### Columns:
+- id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- service_category_id: integer (Nullable: YES)
+- is_active: bit (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_date: timestamp with time zone (Nullable: YES)
+- created_by: integer (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- is_approved: bit (Nullable: YES)
+- approved_date: timestamp with time zone (Nullable: YES)
+- approved_by: integer (Nullable: YES)
+
+### Foreign Key Relationships:
+- `trainer_preferred_service_type.service_category_id` references `service_category.id`
+- `trainer_preferred_service_type.trainer_id` references `trainer_information.id`
+- `trainer_preferred_service_type.user_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: trainer_schedule
+### Columns:
+- id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- service_id: integer (Nullable: NO)
+- start_date: date (Nullable: YES)
+- end_date: date (Nullable: YES)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- is_available: bit (Nullable: NO)
+
+### Foreign Key Relationships:
+- `trainer_schedule.created_by` references `app_users.id`
+- `trainer_schedule.modified_by` references `app_users.id`
+- `trainer_schedule.service_id` references `services.id`
+- `trainer_schedule.trainer_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: trainer_schedule_slots
+### Columns:
+- id: integer (Nullable: NO)
+- trainer_schedule_id: integer (Nullable: NO)
+- available_day: character varying (Nullable: NO)
+- available_slot: character varying (Nullable: NO)
+- deleted: bit (Nullable: NO)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+
+### Foreign Key Relationships:
+- `trainer_schedule_slots.created_by` references `app_users.id`
+- `trainer_schedule_slots.modified_by` references `app_users.id`
+- `trainer_schedule_slots.trainer_schedule_id` references `trainer_schedule.id`
+
+----------------------------------------
+
+## Table: trainer_slot_booking_queue
+### Columns:
+- id: uuid (Nullable: NO)
+- booking_id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: NO)
+- session_id: integer (Nullable: YES)
+- created_date: timestamp with time zone (Nullable: NO)
+- schedule_date: date (Nullable: NO)
+- schedule_time: time without time zone (Nullable: NO)
+- service_id: integer (Nullable: NO)
+
+### Foreign Key Relationships:
+- `trainer_slot_booking_queue.booking_id` references `bookings.id`
+- `trainer_slot_booking_queue.service_id` references `services.id`
+- `trainer_slot_booking_queue.session_id` references `sessions.id`
+- `trainer_slot_booking_queue.trainer_id` references `app_users.id`
+
+----------------------------------------
+
+## Table: user_application_access_state
+### Columns:
+- id: integer (Nullable: NO)
+- user_name: character varying (Nullable: NO)
+- role_id: integer (Nullable: NO)
+- last_accessed_at: timestamp with time zone (Nullable: NO)
+
+### Foreign Key Relationships:
+- `user_application_access_state.role_id` references `roles.id`
+
+----------------------------------------
+
+## Table: user_information
+### Columns:
+- id: integer (Nullable: NO)
+- app_user_id: integer (Nullable: NO)
+- full_name: character varying (Nullable: YES)
+- alternate_phone: character varying (Nullable: YES)
+- relation_id: integer (Nullable: YES)
+- email: character varying (Nullable: YES)
+- gender_id: integer (Nullable: YES)
+- dob: character varying (Nullable: YES)
+- languages: json (Nullable: YES)
+- interest: json (Nullable: YES)
+- blood_group: character varying (Nullable: YES)
+- health_questionnaire: json (Nullable: YES)
+- created_by: integer (Nullable: NO)
+- created_date: timestamp with time zone (Nullable: NO)
+- modified_by: integer (Nullable: YES)
+- modified_date: timestamp with time zone (Nullable: YES)
+- deleted: bit (Nullable: YES)
+
+### Foreign Key Relationships:
+- `user_information.app_user_id` references `app_users.id`
+- `user_information.created_by` references `app_users.id`
+- `user_information.gender_id` references `gender_identity.id`
+- `user_information.modified_by` references `app_users.id`
+- `user_information.relation_id` references `relations.id`
+
+----------------------------------------
+
+## Table: user_preference
+### Columns:
+- id: integer (Nullable: NO)
+- user_id: integer (Nullable: NO)
+- trainer_id: integer (Nullable: YES)
+- preference_key: character varying (Nullable: NO)
+- preference_value: character varying (Nullable: NO)
+
+### Foreign Key Relationships:
+- `user_preference.trainer_id` references `trainer_information.id`
+- `user_preference.user_id` references `app_users.id`
+
+----------------------------------------
+
